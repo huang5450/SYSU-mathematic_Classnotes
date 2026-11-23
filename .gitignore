@@ -14,7 +14,8 @@
 *.blg
 
 # 编译 / 发布产物
-*.pdf
+数学分析/tex/*.pdf
+几何与代数/tex/*.pdf
 *_ol_p*.png
 
 # toolkit 本地配置与缓存（含登录 cookie，禁止提交）
