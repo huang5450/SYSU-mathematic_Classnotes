@@ -1,0 +1,233 @@
+% ==STYLE-BEGIN==
+\documentclass[UTF8,11pt]{ctexart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,margin=2.4cm,top=2.3cm,bottom=2.3cm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+
+% ---- 版式 ----
+\linespread{1.15}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{1.6em}
+\setlist{nosep,leftmargin=2em}
+
+% ---- 页眉 ----
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\coursename}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---- 定理环境：中文用正体，标题加粗，按小节共用一条流水号 ----
+\newtheoremstyle{cnthm}{0.7em}{0.7em}{\normalfont}{}{\bfseries}{}{0.5em}{}
+\theoremstyle{cnthm}
+\newtheorem{thm}{定理}[section]
+\newtheorem{lem}[thm]{引理}
+\newtheorem{prop}[thm]{命题}
+\newtheorem{cor}[thm]{推论}
+\newtheorem{defn}[thm]{定义}
+\newtheorem{rem}[thm]{注}
+\newtheorem{exa}[thm]{例}
+\newtheorem{conj}[thm]{猜想}
+\renewcommand{\proofname}{\bfseries 证明}
+\providecommand{\coursename}{}
+% ==STYLE-END==
+\renewcommand{\coursename}{高等代数\,·\,1123}
+\xeCJKDeclareCharClass{CJK}{"2150 -> "218F}
+\title{高等代数 1123}
+\date{}
+\begin{document}
+\maketitle
+
+\section{初等矩阵(回顾)}
+
+\begin{thm}
+若 $P$ 是初等矩阵, 它是由 $E_n$ 由初等行(列)变换得到的, 则 $PA$(或 $AP$)是将 $A$ 作同样的初等行(列)变换得到的矩阵.
+\end{thm}
+
+$A\in M_{m,n}(K)$, 则 $A$ 可通过一系列初等行(列)变换化成标准型, 记为 $D$, 于是存在有限个初等矩阵 $P_1,\cdots,P_s$ 及 $Q_1,\cdots,Q_t$, 使得
+\[
+P_1\cdots P_s\,A\,Q_1\cdots Q_t=D
+=\begin{pmatrix}E_r&0\\0&0\end{pmatrix}_{m\times n},
+\qquad r=r(A).
+\]
+
+如果 $A\in M_n(K)$ 且 $r(A)=n$, 称 $A$ 为\textbf{满秩方阵}, 其标准型为 $E_n$, 此时存在有限个初等矩阵 $P_1,\cdots,P_s$, 使得
+\[
+A=P_1\cdots P_s ,
+\]
+即 $A$ 可以表示成有限个初等矩阵的乘积.
+
+反之, 如果 $n$ 阶方阵 $A$ 可表示为有限个初等矩阵的乘积, 即
+\[
+A=P_1\cdots P_sE_n ,
+\]
+说明 $A$ 可由 $E_n$ 通过初等行变换得到, 而初等变换是不改变秩的, 故 $r(A)=n$.
+
+\begin{prop}
+$A\in M_n(K)$: $A$ 满秩 $\iff$ $A$ 可表示成有限个初等矩阵的乘积.
+\end{prop}
+
+\begin{cor}
+若 $A$ 满秩, 则 $A$ 可仅由行变换或列变换变成单位矩阵.
+\end{cor}
+
+\begin{rem}
+如果不满秩, 甚至不是方阵, 则通过行变换能化为最简行阶梯形矩阵.
+\end{rem}
+
+\section{矩阵的相抵}
+
+\begin{defn}[相抵]
+$A,B\in M_{m,n}(K)$, 如果 $B$ 可由 $A$ 经过初等变换得到, 则称 $A,B$ \textbf{相抵}.
+\end{defn}
+
+显然, 相抵关系是一个等价关系.
+
+\begin{thm}
+$A,B\in M_{m,n}(K)$, 则下列条件等价:
+
+(1) $A,B$ 相抵;
+
+(2) $r(A)=r(B)$;
+
+(3) 存在 $m$ 阶满秩方阵 $P$ 及 $n$ 阶满秩方阵 $Q$, 使得 $B=PAQ$.
+\end{thm}
+
+\section{逆矩阵}
+
+设 $A\in M_{m,n}(K)$. 若存在 $B\in M_{n,m}(K)$ 使得
+\[
+AB=E_m,\qquad BA=E_n ,
+\]
+则 $m=n$.
+
+\begin{proof}
+由 $r(A)\geq r(AB)=r(E_m)=m$ 及 $r(A)\leq n$ 得 $n\leq m$;
+
+由 $r(A)\geq r(BA)=r(E_n)=n$ 及 $r(A)\leq m$ 得 $m\leq n$.
+
+故 $m=n$.
+\end{proof}
+
+\begin{defn}[可逆矩阵]
+$A\in M_n(K)$, 如果 $\exists B\in M_n(K)$, 使得
+\[
+AB\ (=BA)=E_n ,
+\]
+则称 $A$ 是\textbf{可逆矩阵}, 或称 $A$ 是可逆的.
+\end{defn}
+
+\textbf{问}:
+
+(1) 什么样的矩阵是可逆的?
+
+(2) 如果可逆, 逆矩阵是否唯一?
+
+(3) 如果可逆, 如何求逆矩阵?
+
+\begin{rem}[扩展命题]
+若 $(G,+)$ 是群, 则其单位元和逆元唯一(这是代数中的扩展命题, 此处不予证明).
+\end{rem}
+
+\textbf{满秩 $\iff$ 可逆}:
+
+$A\in M_n(K)$, 且 $A$ 可逆, 即 $\exists B\in M_n(K)$, s.t.
+\[
+AB=BA=E_n ,
+\]
+此时 $r(A)\geq r(AB)=r(E_n)=n$, 即 $A$ 是满秩.
+
+反之, 如果 $A$ 满秩, 则 $\exists$ 初等矩阵 $P_1,\cdots,P_s$ 及 $Q_1,\cdots,Q_t$, s.t.
+\[
+E_n=P_s\cdots P_1A=AQ_1\cdots Q_t ,
+\]
+记 $P=P_s\cdots P_1$, $Q=Q_1\cdots Q_t$, 即
+\[
+PA=AQ=E_n ,
+\]
+故 $A$ 可逆(且 $A^{-1}=P$).
+
+\begin{prop}
+若 $A,B,B_1\in M_n(K)$ 且
+\[
+AB=B_1A=E_n ,
+\]
+则 $B=B_1$.
+\end{prop}
+
+\begin{proof}
+$B=E_nB=B_1AB=B_1E_n=B_1$.
+\end{proof}
+
+\begin{cor}
+若 $A$ 可逆, 则其逆矩阵唯一.
+\end{cor}
+
+用 $A^{-1}$ 表示 $A$ 的逆矩阵.
+
+\begin{thm}
+一个方阵 $A$ 可逆当且仅当 $A$ 满秩.
+\end{thm}
+
+可逆矩阵又称为\textbf{非奇异矩阵}, 不可逆矩阵又称为\textbf{奇异矩阵}.
+
+\begin{cor}
+若 $A,B\in M_n(K)$ 且 $AB=E_n$, 则 $BA=E_n$.
+\end{cor}
+
+\begin{proof}
+$AB=E_n\Rightarrow r(A)=n\Rightarrow A$ 可逆, 于是
+\[
+BA=E_nBA=A^{-1}ABA=A^{-1}E_nA=A^{-1}A=E_n .
+\]
+\end{proof}
+
+\begin{exa}
+\[
+P_n(i,j)^{-1}=P_n(i,j),\qquad
+P_n(c\cdot i)^{-1}=P_n\Bigl(\tfrac1c\cdot i\Bigr),\qquad
+P_n(ki,j)^{-1}=P_n(-ki,j).
+\]
+\end{exa}
+
+\textbf{性质}
+
+(1) $A$ 的逆的逆还是 $A$, 即 $(A^{-1})^{-1}=A$;
+
+(2) $AB$ 的逆等于 $B$ 的逆乘以 $A$ 的逆, 即 $(AB)^{-1}=B^{-1}A^{-1}$;
+
+(3) $A$ 的转置的逆等于 $A$ 的逆的转置, 即 $(A^{\mathrm T})^{-1}=(A^{-1})^{\mathrm T}$;
+
+(4) $kA$ 的逆等于 $\dfrac1k$ 倍的 $A$ 的逆, 即 $(kA)^{-1}=\dfrac1kA^{-1}$.
+
+\begin{rem}
+$(A+B)^{-1}\neq A^{-1}+B^{-1}$(一般不等).
+\end{rem}
+
+$A$ 可逆, 则存在初等矩阵 $P_1,\cdots,P_s$ 使得 $E_n=P_s\cdots P_1A$, 此时
+\[
+A^{-1}=P_s\cdots P_1=P_s\cdots P_1E_n .
+\]
+于是
+
+\begin{center}
+\begin{tabular}{ll}
+行变换求逆: & $(A\mid E_n)\ \xrightarrow{\ \text{初等行变换}\ }\ (E_n\mid A^{-1})$,\\[4pt]
+列变换求逆: & $\begin{pmatrix}A\\ E_n\end{pmatrix}\ \xrightarrow{\ \text{初等列变换}\ }\ \begin{pmatrix}E_n\\ A^{-1}\end{pmatrix}$.
+\end{tabular}
+\end{center}
+
+\textbf{解方程组}: 若 $A\in M_n(K)$ 可逆, 则
+\[
+AX=b\ \Longrightarrow\ X=A^{-1}b ;
+\]
+用初等变换一次算完:
+\[
+P_s\cdots P_1(A\mid b)\longrightarrow(E_n\mid A^{-1}b);
+\]
+同理 $(A\mid B)\longrightarrow(E_n\mid A^{-1}B)$.
+
+\end{document}
